@@ -68,6 +68,22 @@ function maskEmail(email) {
   return `${visible}${masked}@${domain}`;
 }
 
+async function signInWithGoogle() {
+  if (!supabaseClient) return;
+
+  const { error } = await supabaseClient.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: window.location.origin
+    }
+  });
+
+  if (error) {
+    alert('구글 로그인 실패: ' + error.message);
+  }
+}
+window.signInWithGoogle = signInWithGoogle;
+
 // ==========================================
 // 2. Supabase 데이터 로드 및 관리 함수
 // ==========================================
