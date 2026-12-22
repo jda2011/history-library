@@ -643,3 +643,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+async function signInWithGoogle() {
+  if (!supabaseClient) {
+    alert('Supabase 연결을 먼저 확인해 주세요.');
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: window.location.origin
+    }
+  });
+
+  if (error) {
+    alert('Google 로그인 실패: ' + error.message);
+  }
+}
+window.signInWithGoogle = signInWithGoogle;
